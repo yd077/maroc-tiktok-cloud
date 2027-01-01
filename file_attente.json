@@ -117,7 +117,7 @@
   },
   {
     "id": "03-acheter-appartement-moins-cher-maroc",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "STRATÉGIE ACHAT · MAROC",
     "titre_couverture": "ACHETER MOINS CHER",
     "titre_couverture_2": "QUE LE PRIX DU MARCHÉ",
@@ -139,7 +139,8 @@
         "Avant que je te révèle le levier numéro un, abonne-toi et dis-moi en commentaire : dans quelle ville cherches-tu à acheter ?",
         "Numéro un : achète directement via un réseau local ou en début de commercialisation sur un projet fiable, avant que les prix ne montent à la livraison, tout en faisant vérifier chaque document par ton notaire."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-01T23:34:58.626Z"
   },
   {
     "id": "04-300000-dh-devenir-proprietaire-maroc",
