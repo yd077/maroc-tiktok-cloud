@@ -90,7 +90,7 @@
   },
   {
     "id": "02-5-pieges-perdre-argent-maroc",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "ALERTE INVESTISSEUR · MAROC",
     "titre_couverture": "LES 5 PIÈGES",
     "titre_couverture_2": "QUI FONT PERDRE TON ARGENT",
@@ -112,7 +112,8 @@
         "Avant que je te révèle le piège numéro un, abonne-toi et dis-moi en commentaire : lequel de ces pièges te fait le plus peur ?",
         "Numéro un : acheter un bien non immatriculé ou bloqué par une hypothèque ou une succession non réglée. Sans titre foncier clair vérifié chez le notaire, ne signe jamais."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-01T21:19:39.505Z"
   },
   {
     "id": "03-acheter-appartement-moins-cher-maroc",
