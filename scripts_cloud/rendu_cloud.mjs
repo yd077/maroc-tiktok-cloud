@@ -25,46 +25,60 @@ async function openPage() {
   return n;
 }
 
-const N = Number(process.env.NAVIGATEURS) || 3;
-let cursor = 0;
-let done = nb - todo.length;
-const t0 = Date.now();
+async function safeClose(p) {
+  await Promise.race([
+    p.fermer().catch(() => {}),
+    new Promise(r => setTimeout(r, 2500)),
+  ]);
+}
 
-await Promise.all([...Array(N)].map(async (_, w) => {
-  let p = await openPage();
-  if (w === 0) fs.writeFileSync('sons.json', JSON.stringify(await p.js('SCENES')));
-  let sinceRestart = 0;
-  while (cursor < todo.length) {
-    const idx = todo[cursor++];
-    const out = `img/${String(idx).padStart(5, '0')}.jpg`;
-    try {
-      await Promise.race([
-        (async () => {
-          await p.js(`rendre(${idx / FPS})`);
-          const d = await p.cmd('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
-          fs.writeFileSync(out, Buffer.from(d.data, 'base64'));
-        })(),
-        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
-      ]);
-      done++;
-      sinceRestart++;
-      if (done % 300 === 0 || done === nb) {
-        console.log(`${done}/${nb} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
-      }
-      if (sinceRestart >= 500 && cursor < todo.length) {
-        await p.fermer();
+async function main() {
+  const N = Number(process.env.NAVIGATEURS) || 3;
+  let cursor = 0;
+  let done = nb - todo.length;
+  const t0 = Date.now();
+
+  await Promise.all([...Array(N)].map(async (_, w) => {
+    let p = await openPage();
+    if (w === 0) fs.writeFileSync('sons.json', JSON.stringify(await p.js('SCENES')));
+    let sinceRestart = 0;
+    while (cursor < todo.length) {
+      const idx = todo[cursor++];
+      const out = `img/${String(idx).padStart(5, '0')}.jpg`;
+      try {
+        await Promise.race([
+          (async () => {
+            await p.js(`rendre(${idx / FPS})`);
+            const d = await p.cmd('Page.captureScreenshot', { format: 'jpeg', quality: 92 });
+            fs.writeFileSync(out, Buffer.from(d.data, 'base64'));
+          })(),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000)),
+        ]);
+        done++;
+        sinceRestart++;
+        if (done % 300 === 0 || done === nb) {
+          console.log(`${done}/${nb} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+        }
+        if (sinceRestart >= 500 && cursor < todo.length) {
+          await safeClose(p);
+          p = await openPage();
+          sinceRestart = 0;
+        }
+      } catch (e) {
+        todo.push(idx);
+        await safeClose(p);
         p = await openPage();
         sinceRestart = 0;
       }
-    } catch (e) {
-      todo.push(idx);
-      try { await p.fermer(); } catch {}
-      p = await openPage();
-      sinceRestart = 0;
     }
-  }
-  await p.fermer();
-}));
+    await safeClose(p);
+  }));
 
-console.log(`Terminé : ${nb} images en ${Math.round((Date.now() - t0) / 1000)}s`);
-process.exit(0);
+  console.log(`Terminé : ${nb} images en ${Math.round((Date.now() - t0) / 1000)}s`);
+  process.exit(0);
+}
+
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
