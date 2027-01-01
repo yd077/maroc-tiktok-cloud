@@ -2,8 +2,12 @@ name: Générer et Publier TikTok Maroc Luxe (Auto)
 
 on:
   schedule:
-    # Tous les jours à 17h00 UTC (18h00 Maroc / Paris hiver) — modifiable
+    # 5 créneaux par jour (10 vidéos réparties sur 2 jours : 09h, 12h, 15h, 18h, 21h heure Maroc/Paris)
+    - cron: '0 8 * * *'
+    - cron: '0 11 * * *'
+    - cron: '0 14 * * *'
     - cron: '0 17 * * *'
+    - cron: '0 20 * * *'
   workflow_dispatch: # Bouton "Run workflow" pour lancer manuellement à tout moment
 
 permissions:
