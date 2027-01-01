@@ -63,7 +63,7 @@
   },
   {
     "id": "01-nachete-jamais-appartement-maroc",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "IMMOBILIER MAROC · 5 RÉFLEXES",
     "titre_couverture": "N’ACHÈTE JAMAIS",
     "titre_couverture_2": "UN APPARTEMENT AU MAROC",
@@ -85,7 +85,8 @@
         "Avant que je te révèle le numéro un, abonne-toi et dis-moi en commentaire : quel point te semble le plus important ?",
         "Numéro un : vérifie que le vendeur a réellement le droit de vendre. Demande un certificat de propriété récent à la Conservation foncière et fais contrôler tout le dossier par ton notaire, jamais sur une simple photo WhatsApp."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-01T18:48:47.119Z"
   },
   {
     "id": "02-5-pieges-perdre-argent-maroc",
