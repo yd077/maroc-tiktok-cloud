@@ -1,12 +1,12 @@
 import {spawn} from 'child_process'; import fs from 'fs'; import path from 'path'; import os from 'os';
 export const P=k=>new Promise(r=>setTimeout(r,k));
 const pf=[process.env['ProgramFiles(x86)'],process.env.ProgramFiles,process.env.LOCALAPPDATA].filter(Boolean);
-const NAV=[process.env.NAVIGATEUR,...pf.map(d=>path.join(d,'Microsoft/Edge/Application/msedge.exe')),...pf.map(d=>path.join(d,'Google/Chrome/Application/chrome.exe')),'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium'].find(f=>f&&fs.existsSync(f));
+const NAV=[process.env.NAVIGATEUR,...pf.map(d=>path.join(d,'Microsoft/Edge/Application/msedge.exe')),...pf.map(d=>path.join(d,'Google/Chrome/Application/chrome.exe')),'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium-browser','/usr/bin/chromium'].find(f=>f&&fs.existsSync(f));
 /** Ouvre une page dans un navigateur invisible et muet. */
 export async function ouvrir(url,l,h){
  if(!NAV)throw Error('Edge ou Chrome introuvable (variable NAVIGATEUR pour donner son chemin)');
  const prof=fs.mkdtempSync(path.join(os.tmpdir(),'motion-'));
- const b=spawn(NAV,[`--user-data-dir=${prof}`,'--headless=new','--mute-audio','--no-first-run','--allow-file-access-from-files','--hide-scrollbars','--remote-debugging-port=0','about:blank'],{stdio:'ignore'});
+ const b=spawn(NAV,[`--user-data-dir=${prof}`,'--headless=new','--no-sandbox','--disable-dev-shm-usage','--mute-audio','--no-first-run','--allow-file-access-from-files','--hide-scrollbars','--remote-debugging-port=0','about:blank'],{stdio:'ignore'});
  let port;for(let i=0;i<120&&!port;i++){await P(150);try{port=fs.readFileSync(path.join(prof,'DevToolsActivePort'),'utf8').split('\n')[0]}catch{}}
  let t;for(let i=0;i<40&&!t;i++){try{t=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(x=>x.type==='page')}catch{}if(!t)await P(150)}
  if(!t)throw Error('le navigateur ne répond pas');

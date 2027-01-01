@@ -27,11 +27,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Installer FFmpeg, Chromium et dépendances Python
+      - name: Installer FFmpeg et dépendances Python
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg google-chrome-stable
-          pip install --quiet numpy faster-whisper pillow
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet numpy faster-whisper "av<14" pillow
+          which google-chrome || sudo apt-get install -y -qq chromium-browser
 
       - name: Exécuter le pipeline video-tiktok-maroc-luxe
         env:
