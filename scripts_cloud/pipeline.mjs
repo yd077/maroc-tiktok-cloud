@@ -1,7 +1,8 @@
-// Orchestrateur cloud : prend la prochaine vidéo "a_faire" dans file_attente.json et produit sortie/video.mp4
+// Orchestrateur cloud : prend la prochaine vidéo "a_faire" dans file_attente.json
+// Génère scenes.js via Gemini 3.7 Flash + boucle d'auto-audit/correction rendu.mjs test -> rendu 60 ips -> MP4 !
 import fs from 'fs';
 import path from 'path';
-import { execFileSync } from 'child_process';
+import { execFileSync, spawnSync } from 'child_process';
 
 const ROOT = process.cwd();
 const SKILL = path.join(ROOT, 'skill');
@@ -35,8 +36,37 @@ fs.writeFileSync(metaPath, JSON.stringify(item, null, 2), 'utf8');
 execFileSync('node', [path.join(SKILL, 'scripts', 'voix.mjs')], { cwd: WORK, stdio: 'inherit' });
 execFileSync(PY, [path.join(SKILL, 'scripts', 'ecoute.py')], { cwd: WORK, stdio: 'inherit' });
 
-// 4. Générer scenes.js automatiquement (Frame 0 couverture + carte Maroc + décors + chapitres + CTA)
-execFileSync(PY, [path.join(ROOT, 'scripts_cloud', 'generer_scenes.py'), metaPath], { cwd: WORK, stdio: 'inherit' });
+// 4. Générer scenes.js (fichier personnalisé si fourni, sinon Gemini 3.7 Flash + boucle d'audit rendu.mjs test)
+if (item.scenes_fichier && fs.existsSync(path.join(ROOT, item.scenes_fichier))) {
+  fs.copyFileSync(path.join(ROOT, item.scenes_fichier), path.join(WORK, 'scenes.js'));
+  console.log(`scenes.js personnalisé chargé : ${item.scenes_fichier}`);
+} else {
+  execFileSync(PY, [path.join(ROOT, 'scripts_cloud', 'generer_scenes.py'), metaPath], { cwd: WORK, stdio: 'inherit' });
+
+  // Auto-audit & auto-correction (jusqu'à 3 passes) via rendu.mjs test !
+  for (let pass = 1; pass <= 3; pass++) {
+    console.log(`--- Audit automatique rendu.mjs test (passe ${pass}/3) ---`);
+    const audit = spawnSync('node', [path.join(SKILL, 'scripts', 'rendu.mjs'), 'test'], {
+      cwd: WORK,
+      encoding: 'utf8',
+    });
+    const outText = (audit.stdout || '') + '\n' + (audit.stderr || '');
+    console.log(outText);
+    const hasErr = audit.status !== 0 || /À REGARDER|DÉCOR TROP LONG|ERREUR/i.test(outText);
+    if (!hasErr) {
+      console.log('Audit 100 % PROPRE : aucun débordement, aucun chevauchement, aucun décor trop long !');
+      break;
+    }
+    if (pass < 3) {
+      console.log('Correction automatique de scenes.js par Gemini...');
+      const repPath = path.join(WORK, 'audit_report.txt');
+      fs.writeFileSync(repPath, outText, 'utf8');
+      execFileSync(PY, [path.join(ROOT, 'scripts_cloud', 'generer_scenes.py'), metaPath, repPath], { cwd: WORK, stdio: 'inherit' });
+    } else if (audit.status !== 0) {
+      throw new Error('scenes.js contient encore une erreur JS après 3 passes');
+    }
+  }
+}
 
 // 5. Rendu 60 ips + assemblage final + contrôles audio/vidéo (finir.py)
 const mp4Name = `${item.id}.mp4`;
