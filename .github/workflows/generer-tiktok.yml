@@ -86,3 +86,19 @@ jobs:
           git commit -m "Vidéo publiée : ${{ steps.check.outputs.vid_id }}" || true
           git pull --rebase origin main || true
           git push
+
+      - name: Nettoyer automatiquement les anciennes Releases (> 7 jours)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e '
+            const { execFileSync } = require("child_process");
+            const raw = execFileSync("gh", ["release", "list", "--limit", "100", "--json", "tagName,createdAt"], { encoding: "utf8" });
+            const cutoff = Date.now() - 7 * 24 * 3600 * 1000;
+            for (const r of JSON.parse(raw)) {
+              if (new Date(r.createdAt).getTime() < cutoff) {
+                console.log("Suppression ancienne release :", r.tagName);
+                try { execFileSync("gh", ["release", "delete", r.tagName, "--yes", "--cleanup-tag"], { stdio: "inherit" }); } catch {}
+              }
+            }
+          '
