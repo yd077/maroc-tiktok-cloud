@@ -1,0 +1,42 @@
+.lame{position:absolute;border-radius:50%;background:radial-gradient(closest-side,transparent 82%,#8fa4ff14 90%,#b9c7ff66 99%,transparent 100%)}
+.tache{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#a9bcff66,transparent)}
+.royal .tache{background:radial-gradient(closest-side,#8a5cff55,transparent)}
+.glass{background:linear-gradient(150deg,#2a0a0c,#0b0304 55%);border:2px solid #e2b04a66;border-radius:46px;box-shadow:0 0 70px #e2b04a55,0 50px 90px #0009;position:relative;overflow:hidden;color:#fff}
+.fiche{background:#fff;border-radius:46px;box-shadow:0 40px 90px #4a060c40,0 4px 14px #4a060c22;position:relative;overflow:hidden;color:#1c0a08}
+.ph{width:500px;height:1010px;border-radius:86px;padding:16px;background:linear-gradient(100deg,#8d93a6,#2b2f3d 12%,#11131c 50%,#3a3f50 90%,#a3a9bb);box-shadow:0 60px 110px #000a,0 0 80px #e2b04a44;position:relative}
+.ph>div{width:100%;height:100%;border-radius:70px;overflow:hidden;position:relative;background:#0a0304}
+.ph>div:after{content:"";position:absolute;left:50%;top:20px;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}
+.ph>i{position:absolute;inset:16px;border-radius:70px;background:linear-gradient(115deg,#ffffff26,#fff0 30%)}
+.abs{position:absolute}.li{position:absolute;border-radius:20px;background:#e6d3a8}
+.b8{font-weight:800}.rond{border-radius:50%;display:grid;place-items:center}
+.pil{font-size:50px;padding:26px 46px 16px;color:#1c0a08}
+.pil.n{background:#120506;border-color:#e2b04a66;color:#fff}.pil.o{background:linear-gradient(120deg,#d9222f,#a90f1b);color:#fff}
+.g{color:#e8bd62}.go{color:#a90f1b}
+.trait{height:9px;background:linear-gradient(90deg,#e2b04a,#fff1c2);box-shadow:0 0 22px #e2b04a}
+
+.verre{background:radial-gradient(ellipse 85% 50% at 50% 48%,#3a070c,#120304 55%,#050102)}
+.royal{background:radial-gradient(ellipse 95% 55% at 55% 35%,#d01a27 0,#8d0c16 50%,#3d0408 100%)}
+.nuit{background:radial-gradient(ellipse 90% 50% at 50% 40%,#2b0f07 0,#0d0304 60%,#030101 100%)}
+.blanc{background:radial-gradient(ellipse 85% 50% at 40% 25%,#ffeebb 0,#eec566 45%,#b67a1f 100%)}
+.orf{background:linear-gradient(135deg,#8a5a12,#fff1c2 40%,#e2b04a 60%,#8a5a12)}
+.fond:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e2b04a%22%20stroke-width%3D%221.6%22%3E%3Cpolygon%20points%3D%22120.0%2C60.0%20102.4%2C77.6%20102.4%2C102.4%2077.6%2C102.4%2060.0%2C120.0%2042.4%2C102.4%2017.6%2C102.4%2017.6%2C77.6%200.0%2C60.0%2017.6%2C42.4%2017.6%2C17.6%2042.4%2C17.6%2060.0%2C0.0%2077.6%2C17.6%20102.4%2C17.6%20102.4%2C42.4%22/%3E%3Cpolygon%20points%3D%2296.0%2C60.0%2085.5%2C70.5%2085.5%2C85.5%2070.5%2C85.5%2060.0%2C96.0%2049.5%2C85.5%2034.5%2C85.5%2034.5%2C70.5%2024.0%2C60.0%2034.5%2C49.5%2034.5%2C34.5%2049.5%2C34.5%2060.0%2C24.0%2070.5%2C34.5%2085.5%2C34.5%2085.5%2C49.5%22/%3E%3Ccircle%20cx%3D%2260.0%22%20cy%3D%2260.0%22%20r%3D%226%22/%3E%3C/g%3E%3Crect%20x%3D%22-8%22%20y%3D%22-8%22%20width%3D%2216%22%20height%3D%2216%22%20transform%3D%22rotate%2845%200%200%29%22%20fill%3D%22none%22%20stroke%3D%22%23e2b04a%22%20stroke-width%3D%221.4%22/%3E%3Crect%20x%3D%22-8%22%20y%3D%22112%22%20width%3D%2216%22%20height%3D%2216%22%20transform%3D%22rotate%2845%200%20120%29%22%20fill%3D%22none%22%20stroke%3D%22%23e2b04a%22%20stroke-width%3D%221.4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22-8%22%20width%3D%2216%22%20height%3D%2216%22%20transform%3D%22rotate%2845%20120%200%29%22%20fill%3D%22none%22%20stroke%3D%22%23e2b04a%22%20stroke-width%3D%221.4%22/%3E%3Crect%20x%3D%22112%22%20y%3D%22112%22%20width%3D%2216%22%20height%3D%2216%22%20transform%3D%22rotate%2845%20120%20120%29%22%20fill%3D%22none%22%20stroke%3D%22%23e2b04a%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E") 0 0/180px;opacity:.2;-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 50%,#0002,#000 85%)}
+.royal:before{opacity:.42}.blanc:before{filter:brightness(.25) sepia(1);opacity:.28}.orf:before{display:none}
+.royal .tache{background:radial-gradient(closest-side,#e2b04a40,transparent)}.nuit .tache{background:radial-gradient(closest-side,#a90f1b55,transparent)}.blanc .tache{background:radial-gradient(closest-side,#fff6,transparent)}
+.lame{background:radial-gradient(closest-side,transparent 82%,#e2b04a14 90%,#f3cf8055 99%,transparent 100%)}
+.g{background:linear-gradient(180deg,#fff4cf 8%,#efc566 50%,#b67a1f 95%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .03em;margin-top:-.14em;margin-bottom:-.14em}
+.go{color:#8f0d17}
+.fiche{background:linear-gradient(160deg,#fffaf0,#f6e7c6);border:5px solid #b67a1f}
+.glass{border-width:3px;border-color:#e2b04acc}
+.pil{background:linear-gradient(180deg,#fffaf0,#f3e0b4);border:3px solid #e2b04a}.pil.n{background:#120506;color:#fff}.pil.o{background:linear-gradient(120deg,#d9222f,#8d0c16)}
+.ph{background:linear-gradient(100deg,#fff1c2,#8a5a12 12%,#2a1206 50%,#8a5a12 90%,#fff1c2)}
+
+.photo:before{display:none}.photo{background:#050102;will-change:transform}
+.photo>img{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.voile{position:absolute;inset:-4px;background:linear-gradient(180deg,#0a0203e0 0,#1a0305a8 26%,#1a030526 42%,#1a03051f 74%,#070102b8 100%),radial-gradient(ellipse 80% 60% at 50% 55%,transparent 50%,#07010280)}
+.eclat{position:absolute;inset:-4px;background:radial-gradient(circle,#fff6dc,#e2b04a);opacity:0}
+.t span:not(.g){text-shadow:0 4px 10px #000c,0 0 40px #000c}.fiche .t span,.tampon{text-shadow:none}
+.glass{background:linear-gradient(160deg,#2a0a0cf0,#0b0304ea)}
+
+.photo.dec:before{display:block}.photo.dec.verre{background:radial-gradient(ellipse 85% 50% at 50% 48%,#3a070c,#120304 55%,#050102)}.photo.dec.royal{background:radial-gradient(ellipse 95% 55% at 55% 45%,#d01a27 0,#8d0c16 50%,#3d0408 100%)}.photo.dec.nuit{background:radial-gradient(ellipse 90% 50% at 50% 50%,#6b3d08 0,#2b0f07 45%,#0d0304 100%)}
+.decor{position:absolute;inset:0}.decor>svg{position:absolute;left:-210px;top:210px;opacity:.34}
+.t.g span{text-shadow:none!important}.t.g{filter:drop-shadow(0 6px 14px #000d)}

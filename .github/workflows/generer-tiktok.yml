@@ -1,0 +1,81 @@
+name: Générer et Publier TikTok Maroc Luxe (Auto)
+
+on:
+  schedule:
+    # Tous les jours à 17h00 UTC (18h00 Maroc / Paris hiver) — modifiable
+    - cron: '0 17 * * *'
+  workflow_dispatch: # Bouton "Run workflow" pour lancer manuellement à tout moment
+
+permissions:
+  contents: write
+
+jobs:
+  produire-et-publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer FFmpeg, Chromium et dépendances Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg google-chrome-stable
+          pip install --quiet numpy faster-whisper pillow
+
+      - name: Exécuter le pipeline video-tiktok-maroc-luxe
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NAVIGATEURS: '3'
+        run: node scripts_cloud/pipeline.mjs
+
+      - name: Vérifier si une vidéo a été produite
+        id: check
+        run: |
+          if [ -f sortie/has_video.txt ] && [ "$(cat sortie/has_video.txt)" = "1" ]; then
+            echo "has_video=true" >> "$GITHUB_OUTPUT"
+            MP4=$(node -e "console.log(JSON.parse(require('fs').readFileSync('sortie/meta.json','utf8')).mp4)")
+            ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('sortie/meta.json','utf8')).id)")
+            echo "mp4=$MP4" >> "$GITHUB_OUTPUT"
+            echo "vid_id=$ID" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_video=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Héberger le MP4 en URL HTTPS publique (GitHub Release)
+        if: steps.check.outputs.has_video == 'true'
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="vid-${{ steps.check.outputs.vid_id }}-$(date +%Y%m%d%H%M)"
+          gh release create "$TAG" "sortie/${{ steps.check.outputs.mp4 }}" --title "${{ steps.check.outputs.vid_id }}" --notes "Vidéo générée automatiquement par video-tiktok-maroc-luxe"
+          URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${{ steps.check.outputs.mp4 }}"
+          echo "video_url=$URL" >> "$GITHUB_OUTPUT"
+          echo "URL publique : $URL"
+
+      - name: Déclencher Make.com -> Buffer -> TikTok
+        if: steps.check.outputs.has_video == 'true'
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          VIDEO_PUBLIC_URL: ${{ steps.rel.outputs.video_url }}
+        run: node scripts_cloud/publier_make.mjs
+
+      - name: Sauvegarder le statut "publie" dans file_attente.json
+        if: steps.check.outputs.has_video == 'true'
+        run: |
+          git config user.name "Maroc TikTok Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add file_attente.json
+          git commit -m "Vidéo publiée : ${{ steps.check.outputs.vid_id }}" || true
+          git push
