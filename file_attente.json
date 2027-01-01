@@ -34,7 +34,7 @@
   },
   {
     "id": "top-5-reflexes-terrain-maroc",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "FONCIER MAROC · 5 RÉFLEXES",
     "titre_couverture": "TERRAIN FAMILIAL",
     "titre_couverture_2": "AU MAROC",
@@ -58,7 +58,8 @@
         "Avant que je te révèle le réflexe numéro un, abonne-toi et dis-moi en commentaire : ton terrain est-il immatriculé, ou repose-t-il encore sur des actes familiaux ?",
         "Numéro un : après une vente, une donation ou une succession, vérifie que le changement est bien inscrit à la Conservation foncière. Pour un bien immatriculé, l'inscription est essentielle pour rendre le droit opposable aux tiers."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-01T16:42:24.501Z"
   },
   {
     "id": "01-nachete-jamais-appartement-maroc",
