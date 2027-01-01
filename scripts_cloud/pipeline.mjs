@@ -36,36 +36,14 @@ fs.writeFileSync(metaPath, JSON.stringify(item, null, 2), 'utf8');
 execFileSync('node', [path.join(SKILL, 'scripts', 'voix.mjs')], { cwd: WORK, stdio: 'inherit' });
 execFileSync(PY, [path.join(SKILL, 'scripts', 'ecoute.py')], { cwd: WORK, stdio: 'inherit' });
 
-// 4. Générer scenes.js (fichier personnalisé si fourni, sinon Gemini 3.7 Flash + boucle d'audit rendu.mjs test)
+// 4. Générer scenes.js (fichier personnalisé si fourni, sinon Storyboard JSON Gemini 3.7 Flash -> Compilateur Studio)
 if (item.scenes_fichier && fs.existsSync(path.join(ROOT, item.scenes_fichier))) {
   fs.copyFileSync(path.join(ROOT, item.scenes_fichier), path.join(WORK, 'scenes.js'));
   console.log(`scenes.js personnalisé chargé : ${item.scenes_fichier}`);
 } else {
   execFileSync(PY, [path.join(ROOT, 'scripts_cloud', 'generer_scenes.py'), metaPath], { cwd: WORK, stdio: 'inherit' });
-
-  // Auto-audit & auto-correction (jusqu'à 3 passes) via rendu.mjs test !
-  for (let pass = 1; pass <= 3; pass++) {
-    console.log(`--- Audit automatique rendu.mjs test (passe ${pass}/3) ---`);
-    const audit = spawnSync('node', [path.join(SKILL, 'scripts', 'rendu.mjs'), 'test'], {
-      cwd: WORK,
-      encoding: 'utf8',
-    });
-    const outText = (audit.stdout || '') + '\n' + (audit.stderr || '');
-    console.log(outText);
-    const hasErr = audit.status !== 0 || /À REGARDER|DÉCOR TROP LONG|ERREUR/i.test(outText);
-    if (!hasErr) {
-      console.log('Audit 100 % PROPRE : aucun débordement, aucun chevauchement, aucun décor trop long !');
-      break;
-    }
-    if (pass < 3) {
-      console.log('Correction automatique de scenes.js par Gemini...');
-      const repPath = path.join(WORK, 'audit_report.txt');
-      fs.writeFileSync(repPath, outText, 'utf8');
-      execFileSync(PY, [path.join(ROOT, 'scripts_cloud', 'generer_scenes.py'), metaPath, repPath], { cwd: WORK, stdio: 'inherit' });
-    } else if (audit.status !== 0) {
-      throw new Error('scenes.js contient encore une erreur JS après 3 passes');
-    }
-  }
+  console.log('--- Vérification automatique rendu.mjs test ---');
+  execFileSync('node', [path.join(SKILL, 'scripts', 'rendu.mjs'), 'test'], { cwd: WORK, stdio: 'inherit' });
 }
 
 // 5. Rendu 60 ips + assemblage final + contrôles audio/vidéo (finir.py)
