@@ -402,8 +402,9 @@ SCHEMA JSON STRICT À RETOURNER :
 
 RÈGLES IMPÉRATIVES :
 - Commence par 1 scène "couverture" à debut=0.0 jusqu'à la fin de la 1re phrase.
-- Chaque numéro (5, 4, 3, 2, 1) DOIT avoir `"numero": "5"` (etc.) au timestamp exact où la voix dit "Numéro cinq/quatre/trois/deux/un".
-- Sur la phrase "Avant que je te révèle… abonne-toi", utilise OBLIGATOIREMENT `"type": "abonne_liste"` avec la `"liste"` des 5 points (le n° 1 verrouillé).
+- Chaque numéro (5, 4, 3, 2) DOIT avoir `"numero": "5"` (etc.) au timestamp exact où la voix l'annonce.
+- NE METS JAMAIS de scène `abonne_liste` ni de bouton "S'abonner" avant le numéro 1 (cela fait chuter la rétention TikTok !).
+- Pour le NUMÉRO 1 (dernière partie) : crée un vrai suspense visuel ! D'abord une scène d'explication/alerte (`puces` avec `alerte: true` ou `comparatif`, SANS dévoiler le nom du n° 1), puis la grande révélation finale avec `"numero": "1"` et `arche_luxe` ou `chiffre_choc` au moment exact où la voix révèle le nom du n° 1 !
 - VARIE les types entre les scènes (alterne `puces`, `arche_luxe`, `chiffre_choc`, `comparatif` — jamais 2 fois le même style d'affilée !).
 - ZERO paragraphe : chaque `titre1`, `titre2` et chaque puce doit être ultra-court et percutant (2 à 5 mots max), avec les nombres en chiffres !"""
 
