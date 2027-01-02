@@ -1,15 +1,8 @@
 name: Générer et Publier TikTok Maroc Luxe (Auto)
 
 on:
-  schedule:
-    # 5 créneaux/jour sur minutes creuses (:17) pour éviter la congestion GitHub (:00)
-    # 09h17, 12h17, 15h17, 18h17, 21h17 (heure Maroc/Paris)
-    - cron: '17 8 * * *'
-    - cron: '17 11 * * *'
-    - cron: '17 14 * * *'
-    - cron: '17 17 * * *'
-    - cron: '17 20 * * *'
-  workflow_dispatch: # Bouton "Run workflow" pour lancer manuellement à tout moment
+  # Déclenché à la minute exacte par l'horloge fiable Make.com (workflow_dispatch)
+  workflow_dispatch:
 
 permissions:
   contents: write
