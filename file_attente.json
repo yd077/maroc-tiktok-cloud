@@ -144,7 +144,7 @@
   },
   {
     "id": "04-300000-dh-devenir-proprietaire-maroc",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "BUDGET 300 000 DH · MAROC",
     "titre_couverture": "AVEC 300 000 DH",
     "titre_couverture_2": "DEVENIR PROPRIÉTAIRE",
@@ -166,7 +166,8 @@
         "Avant que je te révèle l'étape numéro un, abonne-toi et dis-moi en commentaire : tu vises quelle ville avec ce budget ?",
         "Numéro un : dépose ta demande sur la plateforme Daam Sakane et compare ton crédit ou ton apport avant de t'engager. Une fois l'aide versée au notaire, tu as soixante jours pour finaliser la vente."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-02T15:04:18.253Z"
   },
   {
     "id": "05-5-erreurs-ruiner-premier-achat",
