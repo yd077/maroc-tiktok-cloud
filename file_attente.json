@@ -171,7 +171,7 @@
   },
   {
     "id": "05-5-erreurs-ruiner-premier-achat",
-    "statut": "a_faire",
+    "statut": "publie",
     "badge": "PREMIER ACHAT · MAROC",
     "titre_couverture": "5 ERREURS FATALES",
     "titre_couverture_2": "SUR TON PREMIER ACHAT",
@@ -193,7 +193,8 @@
         "Avant que je te révèle l'erreur numéro un, abonne-toi et dis-moi en commentaire : as-tu déjà acheté ou tu prépares ton premier achat ?",
         "Numéro un : signer un compromis ou verser un acompte sans passer par un notaire pour contrôler le titre foncier, les autorisations et les charges impayées."
       ]
-    ]
+    ],
+    "date_publication": "2027-01-02T18:02:30.893Z"
   },
   {
     "id": "06-savoir-si-appartement-bonne-affaire",
